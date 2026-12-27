@@ -4,16 +4,12 @@ theme: Genética
 level: investigate
 question: Se souberes a cor dos olhos dos pais, consegues adivinhar a cor dos olhos do filho ou da filha?
 materials:
-  - Telemóvel ou computador
   - Papel e lápis
 steps:
-  - Na árvore da família, escolhe a cor dos olhos dos quatro avós e dos dois pais. Antes de olhares para o resultado, escreve qual achas que é a cor mais provável para o filho ou a filha.
-  - Muda só a cor dos olhos dos avós e regista o que acontece às percentagens.
-  - Na lotaria, escolhe a cor dos olhos da mãe e do pai e compara as faces dos dois dados.
-  - Roda os dados 10 vezes, uma de cada vez, e anota os resultados.
-  - Carrega em "Rodar 100 vezes" uma vez, e depois mais algumas, e compara os teus resultados com a probabilidade.
-  - Experimenta com dois progenitores de olhos azuis. Roda até aparecer uma cor diferente.
-observe: Compara os resultados de 10 lançamentos com os de várias centenas. Quando é que as tuas percentagens ficam mais próximas da probabilidade? Consegues prever o resultado do próximo lançamento?
+  - Escolhe a cor dos olhos na árvore da família e vê as percentagens.
+  - Roda os dados 10 vezes e anota o que sai.
+  - Roda 100 vezes e compara com o esperado.
+observe: Consegues adivinhar o próximo resultado? O que muda quando rodas muitas vezes?
 references:
   - claim: A cor dos olhos depende da quantidade de melanina na íris e de vários genes; os genes OCA2 e HERC2 têm um papel importante. A ideia de um único gene, com castanho dominante sobre azul, é demasiado simples. Embora seja pouco comum, pais de olhos azuis podem ter filhos de olhos castanhos.
     source: MedlinePlus Genetics (National Library of Medicine, EUA), "Is eye color determined by genetics?", atualizado em 7 de julho de 2022 (em inglês)
@@ -31,18 +27,19 @@ components:
   - id: eye-colour
 ---
 
-**Cada lançamento é ao acaso.** Os dados dizem-te o que é mais ou menos provável, mas não o que vai sair a seguir. Com poucos lançamentos, os resultados podem afastar-se muito da probabilidade. Com muitos, costumam aproximar-se.
+**É ao acaso.** As percentagens dizem o que é mais provável, não o que vai sair a seguir.
 
-**Dois dados, duas heranças.** Cada pessoa recebe informação genética da mãe e do pai biológicos. No jogo, cada dado representa o que um deles pode transmitir. Como um dado não influencia o outro, a probabilidade de saírem duas faces azuis calcula-se multiplicando: com dois dados de olhos azuis, é 5/6 × 5/6 = 25/36, cerca de 69%.
+**É um jogo.** A cor dos olhos verdadeira depende de muitos genes. Na vida real, pais de olhos azuis podem ter um filho de olhos castanhos, o que aqui nunca acontece.
 
-### O que este jogo não mostra
+<details>
+<summary>Saber mais</summary>
 
-A cor dos olhos verdadeira **não** se decide com dois dados. Depende da quantidade de um pigmento, a melanina, na parte colorida do olho (a íris), e há muitos genes envolvidos. Por isso há tantos tons, e não apenas três cores.
+Cada pessoa recebe informação genética da mãe e do pai biológicos. No jogo, cada dado representa o que um deles pode transmitir. Como um dado não influencia o outro, as probabilidades multiplicam-se: com dois dados de olhos azuis, saem duas faces azuis em 5/6 × 5/6 = 25/36 das vezes, cerca de 69%.
 
-O número de faces, a regra "castanho ganha a verde" e o peso dado aos avós foram **inventados para este jogo**. As percentagens não servem para prever a cor dos olhos de ninguém, e muito menos para tirar conclusões sobre quem é da família de quem. No jogo, dois pais de olhos azuis nunca têm um filho de olhos castanhos, mas **na vida real pode acontecer**, embora seja pouco comum.
+A cor depende da quantidade de melanina, um pigmento, na parte colorida do olho (a íris). Por isso há muito mais do que três tons.
 
-### Para investigar mais
+O número de faces, a regra "castanho ganha a verde" e o peso dos avós foram **inventados para este jogo**. Não servem para prever a cor dos olhos de ninguém, nem para saber quem é da família de quem.
 
-- Faz a experiência com um dado verdadeiro: inventa as cores das faces, calcula o que esperas e compara com 60 lançamentos.
-- Na árvore e na lotaria, os mesmos pais podem dar percentagens diferentes. Porquê? (Pista: que informação usa cada uma?)
-- Procura o que é um gene e porque é que irmãos com os mesmos pais podem ter olhos de cores diferentes. As referências abaixo são um bom ponto de partida.
+**Para investigar:** com os mesmos pais, a árvore e a lotaria podem dar percentagens diferentes. Porquê? E porque é que dois irmãos podem ter olhos de cores diferentes?
+
+</details>
