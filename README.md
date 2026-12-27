@@ -12,7 +12,7 @@ The website will be built with Astro and published on GitHub Pages. Activity she
 
 ## Current status
 
-The Astro project is set up, but no activity sheets or interactive components have been published yet. The first planned activity is a heredity lottery. It will be presented as a probability simulation, not as a literal account of human heredity.
+The first activity sheet, a heredity lottery about eye colour (in European Portuguese), is included, with its interactive component. It is presented as a probability simulation, not as a literal account of human heredity.
 
 ## Running the project
 

@@ -1,0 +1,556 @@
+---
+import { colours, faces } from './logic';
+
+interface Props {
+  messages: Record<string, string>;
+}
+
+const { messages: m } = Astro.props;
+
+const sides = [
+  { label: m.motherSide, parent: 'mother', grandparents: ['maternalGrandmother', 'maternalGrandfather'] },
+  { label: m.fatherSide, parent: 'father', grandparents: ['paternalGrandmother', 'paternalGrandfather'] },
+];
+const lottery = [
+  { parent: 'mother', label: m.motherDie },
+  { parent: 'father', label: m.fatherDie },
+];
+---
+
+<div class="eye-activity" data-messages={JSON.stringify(m)}>
+  <noscript><p>{m.noScript}</p></noscript>
+
+  <section data-tree>
+    <h2>{m.treeTitle}</h2>
+    <p>{m.treeIntro}</p>
+    <div class="columns">
+      {
+        sides.map((side) => (
+          <fieldset>
+            <legend>{side.label}</legend>
+            {side.grandparents.map((person) => (
+              <label>
+                {m[person]}
+                <span class="choice">
+                  <span class="eye" aria-hidden="true" />
+                  <select data-person={person}>
+                    {colours.map((colour) => (
+                      <option value={colour}>{m[colour]}</option>
+                    ))}
+                  </select>
+                </span>
+              </label>
+            ))}
+            <span class="arrow" aria-hidden="true">↓</span>
+            <label class="parent">
+              {m[side.parent]}
+              <span class="choice">
+                <span class="eye" aria-hidden="true" />
+                <select data-person={side.parent}>
+                  {colours.map((colour) => (
+                    <option value={colour}>{m[colour]}</option>
+                  ))}
+                </select>
+              </span>
+            </label>
+          </fieldset>
+        ))
+      }
+    </div>
+    <p><small>{m.parentHint}</small></p>
+    <div class="child" aria-live="polite">
+      <h3>{m.childChances}</h3>
+      <ul>
+        {
+          colours.map((colour) => (
+            <li data-chance={colour}>
+              <span class={`pip ${colour}`} aria-hidden="true">{m[`${colour}Letter`]}</span>
+              {m[colour]}: <strong />
+              <span class="bar" aria-hidden="true"><span class={colour} /></span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section data-lottery>
+    <h2>{m.lotteryTitle}</h2>
+    <p>{m.lotteryIntro}</p>
+    <div class="columns">
+      {
+        lottery.map(({ parent, label }) => (
+          <div class="die" data-die={parent}>
+            <h3>{label}</h3>
+            <label>
+              {m.eyes}
+              <select data-parent={parent}>
+                {colours.map((colour) => (
+                  <option value={colour}>{m[colour]}</option>
+                ))}
+              </select>
+            </label>
+            <div class="stage" aria-hidden="true">
+              <div class="tilt">
+                <div class="cube">
+                  {Array.from({ length: faces }, (_, index) => (
+                    <span class={`side side-${index}`} />
+                  ))}
+                </div>
+              </div>
+            </div>
+            <ul class="contents" />
+          </div>
+        ))
+      }
+    </div>
+    <p>{m.rule}</p>
+    <div class="buttons">
+      <button type="button" data-roll="1">{m.rollOnce}</button>
+      <button type="button" data-roll="100">{m.rollMany}</button>
+      <button type="button" data-reset>{m.reset}</button>
+    </div>
+    <figure class="newborn">
+      <svg viewBox="0 0 240 90" aria-hidden="true">
+        {
+          [60, 180].map((x) => (
+            <g transform={`translate(${x} 50)`}>
+              <path class="brow" d="M-36 -32 Q0 -48 36 -32" />
+              <path class="white" d="M-48 0 Q0 -44 48 0 Q0 44 -48 0Z" />
+              <circle class="iris" r="19" />
+              <circle class="pupil" r="8" />
+              <circle class="shine" cx="6" cy="-7" r="4" />
+              <text class="unknown" y="7">?</text>
+            </g>
+          ))
+        }
+      </svg>
+      <figcaption>{m.childEyes}: <strong>?</strong></figcaption>
+    </figure>
+    <p class="result" role="status">{m.waiting}</p>
+    <table>
+      <caption>{m.tableCaption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{m.colour}</th>
+          <th scope="col">{m.times}</th>
+          <th scope="col">{m.observed}</th>
+          <th scope="col">{m.expected}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          colours.map((colour) => (
+            <tr data-row={colour}>
+              <th scope="row">{m[colour]}</th>
+              <td class="times">0</td>
+              <td class="observed">–</td>
+              <td class="expected">–</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p class="total"></p>
+  </section>
+</div>
+
+<script>
+  import {
+    colours,
+    combine,
+    dice,
+    faceList,
+    faces,
+    familyDie,
+    isColour,
+    offspring,
+    secureIndex,
+    type Colour,
+  } from './logic';
+
+  // Rotação (x, y) que traz cada face do cubo para a frente.
+  const front = [
+    [0, 0],
+    [0, 180],
+    [0, -90],
+    [0, 90],
+    [-90, 0],
+    [90, 0],
+  ];
+
+  for (const root of document.querySelectorAll<HTMLElement>('.eye-activity')) {
+    const m: Record<string, string> = JSON.parse(root.dataset.messages!);
+    const percent = new Intl.NumberFormat(m.numberLocale, { style: 'percent', maximumFractionDigits: 0 });
+    const fill = (template: string, values: Record<string, string | number>) =>
+      template.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
+    const find = <T extends Element = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const paint = (element: Element, colour: Colour) => {
+      element.classList.remove(...colours);
+      element.classList.add(colour);
+    };
+    const value = (select: HTMLSelectElement): Colour => (isColour(select.value) ? select.value : 'brown');
+
+    // Árvore da família
+    const person = (name: string) => find<HTMLSelectElement>(`[data-person="${name}"]`);
+
+    function updateTree() {
+      for (const select of root.querySelectorAll<HTMLSelectElement>('[data-person]')) {
+        paint(select.previousElementSibling!, value(select));
+      }
+      const parents = (
+        [
+          ['mother', 'maternal'],
+          ['father', 'paternal'],
+        ] as const
+      ).map(([parent, side]) => {
+        const grandmother = value(person(`${side}Grandmother`));
+        const grandfather = value(person(`${side}Grandfather`));
+        const chances = offspring(dice[grandmother], dice[grandfather]);
+        for (const option of person(parent).options) {
+          const colour = option.value as Colour;
+          option.textContent = `${m[colour]} (${percent.format(chances[colour])})`;
+        }
+        return familyDie(value(person(parent)), grandmother, grandfather);
+      });
+      const child = offspring(parents[0], parents[1]);
+      for (const colour of colours) {
+        find(`[data-chance="${colour}"] strong`).textContent = percent.format(child[colour]);
+        find(`[data-chance="${colour}"] .bar span`).style.width = `${child[colour] * 100}%`;
+      }
+    }
+
+    // Lotaria dos dados
+    const parent = (name: string) => value(find<HTMLSelectElement>(`[data-parent="${name}"]`));
+    const counts: Record<Colour, number> = { brown: 0, green: 0, blue: 0 };
+
+    function updateTable() {
+      const total = counts.brown + counts.green + counts.blue;
+      const expected = offspring(dice[parent('mother')], dice[parent('father')]);
+      for (const colour of colours) {
+        const row = find(`[data-row="${colour}"]`);
+        row.querySelector('.times')!.textContent = String(counts[colour]);
+        row.querySelector('.observed')!.textContent = total ? percent.format(counts[colour] / total) : '–';
+        row.querySelector('.expected')!.textContent = percent.format(expected[colour]);
+      }
+      find('.total').textContent = fill(m.totalRolls, { total });
+    }
+
+    const names = ['mother', 'father'] as const;
+    const spins = { mother: 0, father: 0 };
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-roll]');
+    let pending: number | undefined;
+
+    function turn(name: (typeof names)[number], face: number) {
+      const [x, y] = front[face];
+      const extra = spins[name] * 720;
+      find(`[data-die="${name}"] .cube`).style.transform =
+        `translateZ(-3rem) rotateX(${x + extra}deg) rotateY(${y + extra}deg)`;
+    }
+
+    function showChild(colour?: Colour, last = false) {
+      const figure = find('.newborn');
+      if (colour) figure.dataset.colour = colour;
+      else delete figure.dataset.colour;
+      figure.querySelector('figcaption')!.firstChild!.textContent = `${last ? m.lastRoll : m.childEyes}: `;
+      figure.querySelector('strong')!.textContent = colour ? m[colour] : '?';
+    }
+
+    function resetLottery() {
+      clearTimeout(pending);
+      buttons.forEach((button) => (button.disabled = false));
+      for (const colour of colours) counts[colour] = 0;
+      for (const name of names) {
+        const die = dice[parent(name)];
+        root.querySelectorAll(`[data-die="${name}"] .side`).forEach((side, index) => {
+          const colour = faceList(die)[index];
+          paint(side, colour);
+          side.textContent = m[`${colour}Letter`];
+        });
+        find(`[data-die="${name}"] .contents`).replaceChildren(
+          ...colours
+            .filter((colour) => die[colour] > 0)
+            .map((colour) => {
+              const item = document.createElement('li');
+              item.textContent = fill(m.faceCount, {
+                colour: m[colour],
+                letter: m[`${colour}Letter`],
+                count: die[colour],
+                percent: percent.format(die[colour] / faces),
+              });
+              return item;
+            }),
+        );
+        turn(name, 0);
+      }
+      showChild();
+      find('.result').textContent = m.waiting;
+      updateTable();
+    }
+
+    function rollDice(times: number) {
+      let rolled: [Colour, Colour] = ['brown', 'brown'];
+      const shown = [0, 0];
+      const added: Colour[] = [];
+      for (let i = 0; i < times; i++) {
+        rolled = names.map((name, index) => {
+          shown[index] = secureIndex(faces);
+          return faceList(dice[parent(name)])[shown[index]];
+        }) as [Colour, Colour];
+        added.push(combine(...rolled));
+      }
+
+      names.forEach((name, index) => {
+        spins[name] += 1;
+        turn(name, shown[index]);
+      });
+      buttons.forEach((button) => (button.disabled = true));
+      showChild();
+      find('.result').textContent = m.rolling;
+
+      // O resultado só aparece quando os dados param.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      pending = window.setTimeout(
+        () => {
+          for (const colour of added) counts[colour]++;
+          find('.result').textContent =
+            times === 1
+              ? fill(m.result, {
+                  first: m[rolled[0]],
+                  second: m[rolled[1]],
+                  child: m[combine(...rolled)],
+                })
+              : m.resultMany;
+          showChild(combine(...rolled), times > 1);
+          buttons.forEach((button) => (button.disabled = false));
+          updateTable();
+        },
+        still ? 0 : 1500,
+      );
+    }
+
+    root.querySelectorAll('[data-person]').forEach((s) => s.addEventListener('change', updateTree));
+    root.querySelectorAll('[data-parent]').forEach((s) => s.addEventListener('change', resetLottery));
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => rollDice(Number(button.dataset.roll))),
+    );
+    find('[data-reset]').addEventListener('click', resetLottery);
+
+    updateTree();
+    resetLottery();
+  }
+</script>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+  fieldset,
+  .die,
+  .child {
+    border: 1px solid;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+  }
+  label {
+    display: block;
+    margin-block: 0.5rem;
+  }
+  select,
+  button {
+    font: inherit;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .choice select {
+    flex: 1;
+    min-width: 0;
+  }
+  .arrow {
+    display: block;
+    text-align: center;
+  }
+  .parent {
+    font-weight: bold;
+  }
+  .brown {
+    background: #6b3f1d;
+    color: #fff;
+  }
+  .green {
+    background: #2f6b3a;
+    color: #fff;
+  }
+  .blue {
+    background: #1f5fa8;
+    color: #fff;
+  }
+  .eye {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 2px solid;
+    flex: none;
+  }
+  .pip {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    height: 11rem;
+    perspective: 40rem;
+  }
+  .tilt {
+    width: 6rem;
+    height: 6rem;
+    transform-style: preserve-3d;
+    transform: rotateX(-18deg) rotateY(-24deg);
+  }
+  .cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(-3rem);
+    transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .side {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 3px solid #fff;
+    border-radius: 0.6rem;
+    box-sizing: border-box;
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+  .side-0 {
+    transform: translateZ(3rem);
+  }
+  .side-1 {
+    transform: rotateY(180deg) translateZ(3rem);
+  }
+  .side-2 {
+    transform: rotateY(90deg) translateZ(3rem);
+  }
+  .side-3 {
+    transform: rotateY(-90deg) translateZ(3rem);
+  }
+  .side-4 {
+    transform: rotateX(90deg) translateZ(3rem);
+  }
+  .side-5 {
+    transform: rotateX(-90deg) translateZ(3rem);
+  }
+  .contents {
+    list-style: none;
+    padding: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cube {
+      transition: none;
+    }
+  }
+  .newborn {
+    margin: 1rem 0;
+    text-align: center;
+  }
+  .newborn svg {
+    width: min(100%, 18rem);
+  }
+  .brow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .white {
+    fill: #fff;
+    stroke: #555;
+    stroke-width: 2;
+  }
+  .iris {
+    fill: #bbb;
+    transition: fill 0.4s;
+  }
+  [data-colour='brown'] .iris {
+    fill: #6b3f1d;
+  }
+  [data-colour='green'] .iris {
+    fill: #3f8a4d;
+  }
+  [data-colour='blue'] .iris {
+    fill: #2b74c4;
+  }
+  .pupil {
+    fill: #111;
+  }
+  .shine {
+    fill: #fff;
+  }
+  .unknown {
+    fill: #222;
+    font-size: 22px;
+    font-weight: bold;
+    text-anchor: middle;
+  }
+  .newborn:not([data-colour]) .pupil,
+  .newborn:not([data-colour]) .shine,
+  [data-colour] .unknown {
+    display: none;
+  }
+  .child ul {
+    list-style: none;
+    padding: 0;
+  }
+  .child .pip {
+    margin-right: 0.5rem;
+  }
+  .die select {
+    margin-left: 0.5rem;
+  }
+  .bar {
+    display: block;
+    height: 0.6rem;
+    margin-block: 0.25rem 0.75rem;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: 0.3rem;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .result {
+    font-weight: bold;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  th,
+  td {
+    border-bottom: 1px solid;
+    padding: 0.35rem 0.2rem;
+    text-align: left;
+  }
+</style>

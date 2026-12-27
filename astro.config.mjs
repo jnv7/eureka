@@ -1,9 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// GitHub Pages serve o site num caminho de projeto: https://jnv7.github.io/eureka/
+// GitHub Pages serve o site num caminho de projeto: https://www.jnvasconcelos.com/eureka/
 export default defineConfig({
-  site: 'https://jnv7.github.io',
+  site: 'https://www.jnvasconcelos.com',
   base: '/eureka',
   trailingSlash: 'always',
   i18n: {
