@@ -4,7 +4,7 @@ Este ficheiro guarda possibilidades, não compromissos de implementação. Rever
 
 ## Conteúdos
 
-- Primeira ficha: **A lotaria da hereditariedade**, com uma atividade de simulação que ajude a explorar probabilidade e a diferença entre o modelo e a hereditariedade real.
+- Traduzir a primeira ficha, **A lotaria da hereditariedade**, para inglês ou português do Brasil (ficha e textos do componente; a interface do site também precisa de tradução e de rotas por idioma).
 - Acrescentar fichas progressivamente, cobrindo temas científicos variados.
 - Preparar traduções para outros idiomas quando houver necessidade, mantendo o conteúdo independente da apresentação.
 
