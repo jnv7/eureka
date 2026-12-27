@@ -1,0 +1,35 @@
+/* Estilo provisório: a direção visual ainda está por decidir. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.6;
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  overflow-wrap: break-word;
+}
+
+a {
+  display: inline-block;
+  padding-block: 0.4rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip:not(:focus) {
+  position: absolute;
+  left: -999rem;
+}
+
+.safety {
+  border: 2px solid;
+  border-radius: 0.5rem;
+  padding-inline: 1rem;
+}

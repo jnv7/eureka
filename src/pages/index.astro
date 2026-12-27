@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { dictionaries, defaultLocale } from '../i18n';
+import { parseEntryId, withBase } from '../lib/activities';
+
+const t = dictionaries[defaultLocale];
+const activities = (await getCollection('activities'))
+  .map((entry) => ({ ...parseEntryId(entry.id), data: entry.data }))
+  .filter((activity) => activity.locale === defaultLocale)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, t.htmlLang));
+---
+
+<Layout>
+  <h1>{t.homeTitle}</h1>
+  {
+    activities.length === 0 ? (
+      <p>{t.noActivities}</p>
+    ) : (
+      <ul>
+        {activities.map(({ slug, data }) => (
+          <li>
+            <a href={withBase(`/fichas/${slug}/`, import.meta.env.BASE_URL)}>{data.title}</a>
+            <br />
+            {data.theme} · {t.level}: {t.levels[data.level]}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Layout>

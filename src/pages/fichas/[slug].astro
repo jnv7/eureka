@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { registry } from '../../components/activities/registry';
+import { dictionaries, defaultLocale } from '../../i18n';
+import { parseEntryId } from '../../lib/activities';
+import { resolveComponents } from '../../lib/components';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('activities');
+  return entries
+    .map((entry) => ({ entry, ...parseEntryId(entry.id) }))
+    .filter(({ locale }) => locale === defaultLocale)
+    .map(({ entry, slug }) => ({ params: { slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const t = dictionaries[defaultLocale];
+const components = resolveComponents(data.components, defaultLocale, registry);
+const { Content } = await render(entry);
+---
+
+<Layout title={data.title}>
+  <article>
+    <h1>{data.title}</h1>
+    <p>{t.theme}: {data.theme} · {t.level}: {t.levels[data.level]}</p>
+    <p><strong>{t.question}:</strong> {data.question}</p>
+
+    {
+      data.safety && (
+        <section class="safety">
+          <h2>{t.safety}</h2>
+          <ul>{data.safety.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )
+    }
+    {
+      data.materials && (
+        <section>
+          <h2>{t.materials}</h2>
+          <ul>{data.materials.map((item) => <li>{item}</li>)}</ul>
+        </section>
+      )
+    }
+
+    <h2>{t.steps}</h2>
+    <ol>{data.steps.map((step) => <li>{step}</li>)}</ol>
+
+    {components.map(({ Component, config, messages }) => <Component config={config} messages={messages} />)}
+
+    <h2>{t.observe}</h2>
+    <p>{data.observe}</p>
+
+    <h2>{t.explanation}</h2>
+    <Content />
+
+    <h2>{t.references}</h2>
+    <ul>
+      {
+        data.references.map(({ claim, source, url }) => (
+          <li>
+            {claim} — {url ? <a href={url}>{source}</a> : source}
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</Layout>

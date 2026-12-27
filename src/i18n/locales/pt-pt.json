@@ -1,0 +1,23 @@
+{
+  "htmlLang": "pt-PT",
+  "siteDescription": "Fichas de ciências para experimentar primeiro e perceber depois.",
+  "skipToContent": "Saltar para o conteúdo",
+  "homeTitle": "Fichas de ciências",
+  "noActivities": "Ainda não há fichas publicadas.",
+  "notFound": "Página não encontrada.",
+  "backHome": "Voltar ao início",
+  "theme": "Tema",
+  "level": "Nível",
+  "levels": {
+    "explore": "Explorar",
+    "investigate": "Investigar",
+    "deepen": "Aprofundar"
+  },
+  "question": "Pergunta",
+  "safety": "Segurança",
+  "materials": "Materiais",
+  "steps": "Passos",
+  "observe": "O que observar",
+  "explanation": "Porque é que isto acontece",
+  "references": "Referências"
+}
