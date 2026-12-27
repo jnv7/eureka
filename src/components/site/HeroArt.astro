@@ -1,0 +1,63 @@
+---
+// Ilustração original do projeto (CC BY 4.0). É decorativa.
+---
+
+<svg viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+  <circle cx="165" cy="135" r="115" fill="#ffffff" opacity="0.08"></circle>
+
+  <!-- balão de Erlenmeyer -->
+  <path d="M96 60h40M102 62v52L62 196q-8 20 14 22h80q22-2 14-22l-40-82V62" fill="#ffffff" fill-opacity="0.16" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M80 164h72l15 33q5 14-11 15H76q-16-1-11-15Z" fill="#3ddcb0"></path>
+  <circle class="bubble" cx="102" cy="190" r="8" fill="#fff" opacity="0.8"></circle>
+  <circle class="bubble late" cx="128" cy="180" r="5" fill="#fff" opacity="0.8"></circle>
+  <circle class="bubble" cx="120" cy="140" r="6" fill="#3ddcb0"></circle>
+  <circle class="bubble late" cx="112" cy="40" r="9" fill="#3ddcb0"></circle>
+
+  <!-- dado -->
+  <g transform="translate(196 134) rotate(12)">
+    <rect width="80" height="80" rx="16" fill="#ff7a59"></rect>
+    <g fill="#fff">
+      <circle cx="22" cy="22" r="7"></circle>
+      <circle cx="40" cy="40" r="7"></circle>
+      <circle cx="58" cy="58" r="7"></circle>
+    </g>
+  </g>
+
+  <!-- olho -->
+  <g transform="translate(236 74)">
+    <path d="M-44 0Q0-42 44 0Q0 42-44 0Z" fill="#fff"></path>
+    <circle r="18" fill="#2b74c4"></circle>
+    <circle r="8" fill="#14102b"></circle>
+    <circle cx="6" cy="-6" r="4" fill="#fff"></circle>
+  </g>
+
+  <!-- brilhos -->
+  <g fill="#ffcf3f">
+    <path d="M44 70l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"></path>
+    <path d="M180 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"></path>
+    <path d="M288 224l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"></path>
+  </g>
+</svg>
+
+<style>
+  svg {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    margin-inline: auto;
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bubble {
+      animation: float 3s ease-in-out infinite alternate;
+    }
+    .late {
+      animation-delay: -1.5s;
+    }
+    @keyframes float {
+      to {
+        transform: translateY(-10px);
+      }
+    }
+  }
+</style>

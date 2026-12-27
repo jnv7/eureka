@@ -22,10 +22,13 @@ const { Content } = await render(entry);
 ---
 
 <Layout title={data.title}>
-  <article>
+  <article class="wrap sheet">
     <h1>{data.title}</h1>
-    <p>{t.theme}: {data.theme} · {t.level}: {t.levels[data.level]}</p>
-    <p><strong>{t.question}:</strong> {data.question}</p>
+    <p>
+      <span class="badge">{t.theme}: {data.theme}</span>
+      <span class="badge">{t.level}: {t.levels[data.level]}</span>
+    </p>
+    <p class="question"><strong>{t.question}:</strong> {data.question}</p>
 
     {
       data.safety && (
@@ -55,8 +58,9 @@ const { Content } = await render(entry);
     <h2>{t.explanation}</h2>
     <Content />
 
-    <h2>{t.references}</h2>
-    <ul>
+    <details>
+      <summary>{t.references}</summary>
+      <ul>
       {
         data.references.map(({ claim, source, url }) => (
           <li>
@@ -64,6 +68,7 @@ const { Content } = await render(entry);
           </li>
         ))
       }
-    </ul>
+      </ul>
+    </details>
   </article>
 </Layout>

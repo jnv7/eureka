@@ -59,7 +59,8 @@ Não exigir que se comece pelo primeiro nível nem associar níveis a idades fix
 
 - Confirmar os nomes propostos para os níveis e os respetivos critérios editoriais.
 - Definir regras de segurança mais específicas, se necessário, e os ícones iniciais.
-- Escolher a direção visual e confirmar a convenção de pastas ao iniciar a implementação Astro.
+- Direção visual inicial: cores e tipografia em `src/styles/global.css` (roxo e amarelo, fontes do sistema, modo escuro), ilustrações SVG originais e pouco texto, com detalhes e referências recolhidos.
+- Confirmar a convenção de pastas ao iniciar a implementação Astro.
 - Decidir quando a navegação por tema e nível, pesquisa, impressão e traduções justificam entrar na interface.
 
 Enquanto estas decisões não estiverem tomadas, preservar a simplicidade e evitar pressupostos difíceis de reverter.
