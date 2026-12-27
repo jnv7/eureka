@@ -27,7 +27,7 @@ Não exigir que se comece pelo primeiro nível nem associar níveis a idades fix
 
 ## Fichas e interface
 
-- Começar com um modelo editorial curto, não com um formulário rígido. Para cada ficha, incluir título, tema, nível, pergunta ou objetivo, materiais quando aplicável, passos, o que observar e explicação científica.
+- Começar com um modelo editorial curto, não com um formulário rígido. Para cada ficha, incluir título, tema, nível, pergunta ou objetivo, materiais quando aplicável, passos, o que observar, explicação científica e referências que sustentem as afirmações centrais.
 - Guardar cada ficha como Markdown com frontmatter validado por schema. Usar um identificador estável; gerar o URL a partir do identificador/caminho, em vez de manter um URL manual sujeito a divergências.
 - Referenciar componentes técnicos pelo identificador e configuração declarativa. O componente apresenta o desafio; o Markdown mantém a narrativa e a explicação científica.
 - Organizar cada componente como módulo autocontido e previsível, com ponto de entrada, interface, lógica, testes, traduções da interface, configuração/schema e README. Usar um registo explícito de componentes, em vez de descoberta ou execução arbitrária de plugins.
@@ -39,8 +39,8 @@ Não exigir que se comece pelo primeiro nível nem associar níveis a idades fix
 - Duração, supervisão adulta, variantes, registo de resultados e créditos de recursos são metadados úteis, mas só precisam de aparecer quando relevantes.
 - Construir páginas a partir de uma estrutura reutilizável e de conteúdo organizado em dados ou ficheiros simples; não criar uma implementação visual independente para cada experiência.
 - A primeira ficha planeada é sobre a lotaria da hereditariedade. Distinguir claramente uma simulação de probabilidade da hereditariedade real e evitar sugerir que características humanas complexas são determinadas por um único sorteio ou gene.
-- Signos/ícones podem assinalar características úteis, como duração ou necessidade de supervisão. Definir um significado consistente, acompanhá-los de texto acessível e nunca depender apenas da cor.
-- O interface web deve adaptar-se a telemóveis: texto legível, controlos fáceis de tocar e conteúdo utilizável sem interações exclusivas de rato.
+- Ícones podem assinalar características úteis, como duração ou necessidade de supervisão. Definir um significado consistente, acompanhá-los de texto acessível e nunca depender apenas da cor.
+- A interface web deve adaptar-se a telemóveis: texto legível, controlos fáceis de tocar e conteúdo utilizável sem interações exclusivas de rato.
 - A navegação por nível e por tema pode crescer progressivamente; não construir menus ou filtros sem conteúdos suficientes para os justificar.
 
 ## Implementação e fluxo de trabalho
@@ -57,7 +57,7 @@ Não exigir que se comece pelo primeiro nível nem associar níveis a idades fix
 ## Decisões por fechar
 
 - Confirmar os nomes propostos para os níveis e os respetivos critérios editoriais.
-- Definir regras de segurança mais específicas, se necessário, e os signos iniciais.
+- Definir regras de segurança mais específicas, se necessário, e os ícones iniciais.
 - Escolher a direção visual e confirmar a convenção de pastas ao iniciar a implementação Astro.
 - Decidir quando a navegação por tema e nível, pesquisa, impressão e traduções justificam entrar na interface.
 

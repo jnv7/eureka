@@ -12,7 +12,7 @@ Este ficheiro guarda possibilidades, não compromissos de implementação. Rever
 
 - Agrupar fichas por tema e por nível quando a coleção tiver conteúdo suficiente.
 - Avaliar pesquisa e filtros sem tornar a navegação mais complexa do que a coleção exige.
-- Definir signos consistentes para duração, supervisão e outras características úteis.
+- Definir ícones consistentes para duração, supervisão e outras características úteis.
 - Avaliar uma versão de impressão acessível de cada ficha.
 
 ## Editorial e publicação

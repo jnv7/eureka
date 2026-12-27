@@ -1,5 +1,7 @@
 # Eureka
 
+> **Em português:** o Eureka é uma coleção crescente de fichas de ciências para pré-adolescentes e adolescentes, para experimentar primeiro e perceber depois. As fichas serão escritas em português europeu; esta apresentação do repositório está em inglês.
+
 A growing collection of science activities for pre-teens and teenagers. Each activity sheet starts with something to do and observe; the scientific explanation helps make sense of what happened.
 
 ## About the project
@@ -31,9 +33,16 @@ For changes to scientific content, run the editorial and scientific review befor
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow and the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) for its checklist.
 
+## Licence
+
+- **Code** is released under the [MIT License](LICENSE).
+- **Content** (activity sheets, documentation and original images) is released under [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (CC BY 4.0). Please credit "Eureka, by jnv7", link to this repository and indicate any changes.
+
+External resources keep their own licences, recorded with their attribution.
+
 ## Project documentation
 
 - [CLAUDE.md](CLAUDE.md): editorial principles, technical conventions and instructions for AI-assisted development.
-- [IDEIAS.md](IDEIAS.md): future ideas, not commitments to implement them.
+- [ROADMAP.md](ROADMAP.md): future ideas, not commitments to implement them.
 - [Create an activity sheet](.claude/skills/criar-ficha-ciencia/SKILL.md): workflow for creating, reviewing or translating an activity sheet.
 - [Scientific content review](.claude/skills/validar-conteudo-cientifico/SKILL.md): review of scientific support, safety and clarity.
