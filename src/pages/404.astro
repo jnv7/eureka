@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { dictionaries, defaultLocale } from '../i18n';
+import { withBase } from '../lib/activities';
+
+const t = dictionaries[defaultLocale];
+---
+
+<Layout title={t.notFound}>
+  <h1>{t.notFound}</h1>
+  <p><a href={withBase('/', import.meta.env.BASE_URL)}>{t.backHome}</a></p>
+</Layout>

@@ -12,9 +12,21 @@ The website will be built with Astro and published on GitHub Pages. Activity she
 
 ## Current status
 
-The repository is establishing the editorial and technical foundations; the web application has not yet been created. The first planned activity is a heredity lottery. It will be presented as a probability simulation, not as a literal account of human heredity.
+The Astro project is set up, but no activity sheets or interactive components have been published yet. The first planned activity is a heredity lottery. It will be presented as a probability simulation, not as a literal account of human heredity.
 
-There are no application installation, development or test commands yet. These will be documented when the Astro project is scaffolded.
+## Running the project
+
+Requires Node.js 22.23.4 or later (`.nvmrc` selects version 24).
+
+```sh
+npm install
+npm run dev     # local server at http://localhost:4321/eureka/
+npm run check   # type and content checks
+npm test        # unit tests
+npm run build   # static site in dist/
+```
+
+Pull requests are checked by the [site workflow](.github/workflows/site.yml), which also deploys `main` to GitHub Pages. Pages must be configured to use GitHub Actions as its source (repository Settings → Pages).
 
 ## Editorial principles
 

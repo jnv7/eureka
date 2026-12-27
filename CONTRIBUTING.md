@@ -12,6 +12,19 @@
 
 Para criar, rever ou traduzir uma ficha, segue `.claude/skills/criar-ficha-ciencia/SKILL.md`.
 
+Cada ficha é um ficheiro `src/content/activities/pt-pt/<slug>.md` e fica publicada em `/fichas/<slug>/`. O schema está em `src/content.config.ts`:
+
+| Campo | Obrigatório | Conteúdo |
+| --- | --- | --- |
+| `title`, `theme`, `question`, `observe` | sim | Texto. |
+| `level` | sim | `explore` (Explorar), `investigate` (Investigar) ou `deepen` (Aprofundar). |
+| `steps` | sim | Lista de passos. |
+| `references` | sim | Lista de `{ claim, source, url? }`: cada afirmação e a fonte que a sustenta. |
+| `materials`, `safety` | não | Listas; incluir só quando se aplicam. |
+| `components` | não | Lista de `{ id, config }` com componentes registados (ver `src/components/activities/README.md`). |
+
+O corpo em Markdown é a explicação científica, apresentada depois da atividade. Os campos em texto não interpretam Markdown. Executa `npm run check`, `npm test` e `npm run build` antes de abrir o pull request.
+
 ## Licença das contribuições
 
 Ao contribuir, aceitas que o teu código seja publicado sob a licença MIT (`LICENSE`) e os teus conteúdos sob CC BY 4.0 (`LICENSE-CONTENT`).
